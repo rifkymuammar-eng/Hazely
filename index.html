@@ -1,8 +1,48 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta id="appViewportMeta" name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <script>
+    /* Pengunci Skala Mobile Anti-980px Desktop Shrink untuk iOS Safari & PWA Home Screen */
+    (function () {
+      var targetContent = 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+      function lockMobileViewport() {
+        var meta = document.getElementById('appViewportMeta') || document.querySelector('meta[name="viewport"]');
+        if (meta && meta.getAttribute('content') !== targetContent) {
+          meta.setAttribute('content', targetContent);
+        }
+        if (document.documentElement) {
+          document.documentElement.style.webkitTextSizeAdjust = '100%';
+          document.documentElement.style.width = '100%';
+          document.documentElement.style.maxWidth = '100%';
+          document.documentElement.style.overflowX = 'hidden';
+        }
+        if (document.body) {
+          document.body.style.width = '100%';
+          document.body.style.maxWidth = '100%';
+          document.body.style.overflowX = 'hidden';
+          document.body.style.overflowY = 'auto';
+          document.body.style.webkitOverflowScrolling = 'touch';
+        }
+      }
+      lockMobileViewport();
+      window.addEventListener('DOMContentLoaded', lockMobileViewport);
+      window.addEventListener('load', lockMobileViewport);
+      window.addEventListener('pageshow', lockMobileViewport);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(lockMobileViewport, 60);
+      });
+    })();
+  </script>
+
+  <!-- Meta Tag PWA / Add to Home Screen iOS & Android -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Hazelycious PO" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#FAF3E8" />
-  <title>Hazelycious — Kasir & Rekap Order PO</title>
+  <title>Hazelycious — Kasir &amp; Rekap Order PO</title>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,14 +54,29 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #EFE6D8;
       color: #3B231A;
       -webkit-tap-highlight-color: transparent;
     }
     h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     /* Sembunyikan scrollbar horizontal pada pill filter tanggal */
     .no-scrollbar::-webkit-scrollbar {
@@ -42,16 +97,16 @@
 </head>
 <body class="antialiased selection:bg-[#C85A28]/20 selection:text-[#C85A28]">
 
-  <!-- Wrapper Utama Mobile-First (Max 480px di Desktop, 100% di Mobile) -->
-  <div class="mx-auto min-h-screen max-w-[480px] bg-[#FAF3E8] shadow-2xl relative flex flex-col border-x border-[#3B231A]/10">
+  <!-- Wrapper Utama Mobile-First (Full 100% di Ponsel, Max 640px di Tablet/Desktop) -->
+  <div class="w-full max-w-[640px] mx-auto min-h-screen bg-[#FAF3E8] shadow-2xl relative flex flex-col border-x border-[#3B231A]/10">
 
     <!-- ================= HEADER TOKO (INLINE EDITABLE) ================= -->
-    <header class="sticky top-0 z-30 bg-[#FAF3E8]/95 backdrop-blur-md border-b border-[#3B231A]/10 px-4 py-3">
+    <header class="sticky top-0 z-30 bg-[#FAF3E8]/95 backdrop-blur-md border-b border-[#3B231A]/10 px-4 py-3.5 pt-[max(0.875rem,env(safe-area-inset-top))]">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
           <!-- Badge Maskot Kucing Line-Art Hazelycious -->
-          <div class="w-10 h-10 rounded-2xl bg-[#C85A28] text-[#FAF3E8] flex items-center justify-center shrink-0 shadow-xs">
-            <svg viewBox="0 0 36 36" fill="none" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <div class="w-11 h-11 rounded-2xl bg-[#C85A28] text-[#FAF3E8] flex items-center justify-center shrink-0 shadow-xs">
+            <svg viewBox="0 0 36 36" fill="none" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- Telinga & Kepala Kucing -->
               <path d="M8.5 14.5L7.5 6.8L14 10.6C15.3 10.2 16.6 10 18 10C19.4 10 20.7 10.2 22 10.6L28.5 6.8L27.5 14.5C28.8 16.2 29.5 18.2 29.5 20.3C29.5 25.8 24.4 29.5 18 29.5C11.6 29.5 6.5 25.8 6.5 20.3C6.5 18.2 7.2 16.2 8.5 14.5Z" stroke="#FAF3E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <!-- Garis Dahi Kucing -->
@@ -71,9 +126,9 @@
           <div class="min-w-0 flex-1">
             <!-- Tampilan Nama Toko (Klik untuk Edit Inline) -->
             <div id="storeTitleView" onclick="enableStoreTitleEdit()" class="group flex items-center gap-1.5 cursor-pointer max-w-full" title="Klik untuk ganti nama toko">
-              <h1 id="storeNameText" class="font-display font-extrabold text-lg text-[#3B231A] tracking-tight truncate">Hazelycious</h1>
-              <span class="p-1 rounded-lg bg-[#3B231A]/5 group-hover:bg-[#C85A28]/15 text-[#3B231A]/50 group-hover:text-[#C85A28] transition shrink-0">
-                <i data-lucide="pencil" class="w-3 h-3"></i>
+              <h1 id="storeNameText" class="font-display font-extrabold text-xl text-[#3B231A] tracking-tight truncate">Hazelycious</h1>
+              <span class="p-1.5 rounded-lg bg-[#3B231A]/5 group-hover:bg-[#C85A28]/15 text-[#3B231A]/55 group-hover:text-[#C85A28] transition shrink-0">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
               </span>
             </div>
 
@@ -81,75 +136,75 @@
             <div id="storeTitleEditBox" class="hidden flex items-center gap-1.5">
               <input type="text" id="storeTitleInlineInput" maxlength="32"
                 onkeydown="if(event.key==='Enter') saveStoreTitleInline()"
-                class="w-full rounded-lg border border-[#C85A28] bg-white px-2 py-1 text-sm font-bold text-[#3B231A] outline-none" />
-              <button type="button" onclick="saveStoreTitleInline()" class="px-2.5 py-1 rounded-lg bg-[#C85A28] text-white text-xs font-bold shrink-0">OK</button>
+                class="w-full rounded-lg border border-[#C85A28] bg-white px-2.5 py-1.5 text-base font-bold text-[#3B231A] outline-none" />
+              <button type="button" onclick="saveStoreTitleInline()" class="px-3 py-1.5 rounded-lg bg-[#C85A28] text-white text-xs font-bold shrink-0">OK</button>
             </div>
 
-            <p class="text-[11px] font-medium text-[#3B231A]/60 truncate">Kasir &amp; Rekap Order PO</p>
+            <p class="text-xs font-medium text-[#3B231A]/65 truncate">Kasir &amp; Rekap Order PO</p>
           </div>
         </div>
 
         <!-- Badge Total Order Aktif -->
-        <button type="button" onclick="switchTab('orders')" class="shrink-0 flex items-center gap-1.5 bg-[#C85A28]/10 hover:bg-[#C85A28]/15 text-[#C85A28] px-3 py-1.5 rounded-full border border-[#C85A28]/25 transition">
-          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+        <button type="button" onclick="switchTab('orders')" class="shrink-0 flex items-center gap-1.5 bg-[#C85A28]/12 hover:bg-[#C85A28]/18 text-[#C85A28] px-3.5 py-2 rounded-full border border-[#C85A28]/25 transition active:scale-95">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span id="headerOrderCountBadge" class="text-xs font-extrabold">0 Order</span>
         </button>
       </div>
     </header>
 
     <!-- ================= KONTEN UTAMA ================= -->
-    <main class="flex-1 px-4 pt-3.5 pb-44 overflow-y-auto">
+    <main class="flex-1 w-full px-4 pt-4 pb-48">
 
       <!-- ============================================================= -->
       <!-- TAB 1: INPUT ORDER (MULTI-DATE & EDIT MODE)                   -->
       <!-- ============================================================= -->
-      <section id="section-input" class="space-y-3.5 animate-in">
+      <section id="section-input" class="space-y-4 animate-in">
 
         <!-- Banner Mode Edit Order (Muncul hanya saat mengedit pesanan) -->
-        <div id="editModeBanner" class="hidden bg-[#D9A066]/20 border-2 border-[#D9A066] rounded-2xl p-3 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="w-8 h-8 rounded-xl bg-[#D9A066] text-[#3B231A] flex items-center justify-center shrink-0">
+        <div id="editModeBanner" class="hidden bg-[#D9A066]/25 border-2 border-[#D9A066] rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-[#D9A066] text-[#3B231A] flex items-center justify-center shrink-0">
               <i data-lucide="edit-3" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#C85A28]">Mode Edit Order</p>
-              <p id="editBannerSubtitle" class="text-xs font-bold text-[#3B231A] truncate">Mengubah pesanan...</p>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#C85A28]">Mode Edit Order</p>
+              <p id="editBannerSubtitle" class="text-sm font-bold text-[#3B231A] truncate">Mengubah pesanan...</p>
             </div>
           </div>
           <button type="button" onclick="cancelEditOrder()"
-            class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF3E8] text-[#3B231A] border border-[#D9A066] text-xs font-extrabold shrink-0 active:scale-95 transition">
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF3E8] text-[#3B231A] border border-[#D9A066] text-xs font-extrabold shrink-0 active:scale-95 transition">
             Batal
           </button>
         </div>
 
         <!-- Kartu 1: Tanggal Order / Kirim PO -->
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#3B231A]/10 space-y-2.5">
-          <div class="flex items-center justify-between">
+        <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#3B231A]/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
             <label for="inputOrderDate" class="font-display font-bold text-sm text-[#3B231A] flex items-center gap-1.5">
               <i data-lucide="calendar-days" class="w-4 h-4 text-[#C85A28]"></i>
               Tanggal Order / Kirim PO
             </label>
-            <span id="inputDateReadableLabel" class="text-[11px] font-bold text-[#C85A28] bg-[#C85A28]/10 px-2.5 py-0.5 rounded-full">
+            <span id="inputDateReadableLabel" class="text-xs font-bold text-[#C85A28] bg-[#C85A28]/10 px-2.5 py-1 rounded-full">
               Hari Ini
             </span>
           </div>
 
           <!-- Input Tanggal Native + 3 Quick-Tap Pills -->
-          <div class="space-y-2">
+          <div class="space-y-2.5">
             <input type="date" id="inputOrderDate" onchange="onInputDateChange()"
-              class="w-full rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] px-3.5 py-2.5 text-sm font-bold text-[#3B231A] focus:bg-white focus:border-[#C85A28] focus:ring-2 focus:ring-[#C85A28]/20 outline-none transition" />
+              class="w-full rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] px-3.5 py-3 text-base font-bold text-[#3B231A] focus:bg-white focus:border-[#C85A28] focus:ring-2 focus:ring-[#C85A28]/20 outline-none transition" />
 
             <div class="grid grid-cols-3 gap-2">
               <button type="button" id="quickDate-0" onclick="setQuickInputDate(0)"
-                class="quick-date-pill py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-[#C85A28] bg-[#C85A28]/10 text-[#C85A28] transition">
+                class="quick-date-pill py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 border-[#C85A28] bg-[#C85A28]/10 text-[#C85A28] transition">
                 Hari Ini
               </button>
               <button type="button" id="quickDate-1" onclick="setQuickInputDate(1)"
-                class="quick-date-pill py-2 px-2 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-[#3B231A]/5 transition">
+                class="quick-date-pill py-2.5 px-2 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-[#3B231A]/5 transition">
                 Besok
               </button>
               <button type="button" id="quickDate-2" onclick="setQuickInputDate(2)"
-                class="quick-date-pill py-2 px-2 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-[#3B231A]/5 transition">
+                class="quick-date-pill py-2.5 px-2 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-[#3B231A]/5 transition">
                 Lusa
               </button>
             </div>
@@ -157,48 +212,48 @@
         </div>
 
         <!-- Kartu 2: Data Pembeli & Status Pembayaran -->
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#3B231A]/10 space-y-3">
+        <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#3B231A]/10 space-y-3.5">
           <div class="flex items-center justify-between">
             <h2 class="font-display font-bold text-sm text-[#3B231A] flex items-center gap-1.5">
               <i data-lucide="user-check" class="w-4 h-4 text-[#C85A28]"></i>
               Data Pembeli
             </h2>
-            <button type="button" onclick="resetOrderForm()" class="text-[11px] font-semibold text-[#3B231A]/50 hover:text-[#C85A28] transition">
+            <button type="button" onclick="resetOrderForm()" class="text-xs font-semibold text-[#3B231A]/55 hover:text-[#C85A28] py-1 px-2 transition">
               Reset Form
             </button>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="space-y-3">
             <div>
-              <label for="inputCustomerName" class="block text-xs font-bold text-[#3B231A]/80 mb-1">
+              <label for="inputCustomerName" class="block text-xs font-bold text-[#3B231A]/85 mb-1.5">
                 Nama Pembeli <span class="text-rose-600">*</span>
               </label>
               <input type="text" id="inputCustomerName" placeholder="Contoh: Kak Rina / Bu Dewi"
-                class="w-full rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] px-3.5 py-2.5 text-sm font-medium text-[#3B231A] placeholder:text-[#3B231A]/35 focus:bg-white focus:border-[#C85A28] focus:ring-2 focus:ring-[#C85A28]/20 outline-none transition" />
+                class="w-full rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] px-3.5 py-3 text-base font-medium text-[#3B231A] placeholder:text-[#3B231A]/35 focus:bg-white focus:border-[#C85A28] focus:ring-2 focus:ring-[#C85A28]/20 outline-none transition" />
             </div>
 
             <div>
-              <label for="inputCustomerNotes" class="block text-xs font-bold text-[#3B231A]/80 mb-1">
-                Catatan / Alamat <span class="text-[#3B231A]/40 font-normal">(opsional)</span>
+              <label for="inputCustomerNotes" class="block text-xs font-bold text-[#3B231A]/85 mb-1.5">
+                Catatan / Alamat <span class="text-[#3B231A]/45 font-normal">(opsional)</span>
               </label>
               <input type="text" id="inputCustomerNotes" placeholder="Contoh: Antar sore jam 4 / Jl. Sudirman No. 8"
-                class="w-full rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] px-3.5 py-2.5 text-sm font-medium text-[#3B231A] placeholder:text-[#3B231A]/35 focus:bg-white focus:border-[#C85A28] focus:ring-2 focus:ring-[#C85A28]/20 outline-none transition" />
+                class="w-full rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] px-3.5 py-3 text-base font-medium text-[#3B231A] placeholder:text-[#3B231A]/35 focus:bg-white focus:border-[#C85A28] focus:ring-2 focus:ring-[#C85A28]/20 outline-none transition" />
             </div>
 
             <!-- Selector 3 Status Pembayaran -->
             <div>
-              <label class="block text-xs font-bold text-[#3B231A]/80 mb-1.5">Status Pembayaran</label>
+              <label class="block text-xs font-bold text-[#3B231A]/85 mb-1.5">Status Pembayaran</label>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" data-pay="Belum Bayar" onclick="selectInputPaymentStatus('Belum Bayar')"
-                  class="input-pay-btn py-2.5 px-1.5 rounded-xl text-xs font-extrabold border-2 border-rose-500 bg-rose-50 text-rose-700 transition text-center leading-tight">
+                  class="input-pay-btn py-3 px-1.5 rounded-xl text-xs font-extrabold border-2 border-rose-500 bg-rose-50 text-rose-700 transition text-center leading-tight">
                   Belum Bayar
                 </button>
                 <button type="button" data-pay="COD / Diantar" onclick="selectInputPaymentStatus('COD / Diantar')"
-                  class="input-pay-btn py-2.5 px-1.5 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/70 hover:bg-blue-50 transition text-center leading-tight">
+                  class="input-pay-btn py-3 px-1.5 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-blue-50 transition text-center leading-tight">
                   COD / Diantar
                 </button>
                 <button type="button" data-pay="Lunas" onclick="selectInputPaymentStatus('Lunas')"
-                  class="input-pay-btn py-2.5 px-1.5 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/70 hover:bg-[#7D8C69]/15 transition text-center leading-tight">
+                  class="input-pay-btn py-3 px-1.5 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-[#7D8C69]/15 transition text-center leading-tight">
                   Lunas
                 </button>
               </div>
@@ -213,14 +268,14 @@
               <i data-lucide="utensils" class="w-4 h-4 text-[#C85A28]"></i>
               Pilih Menu
             </h2>
-            <div class="relative w-40">
+            <div class="relative w-44">
               <input type="text" id="inputMenuSearch" oninput="renderInputMenuList()" placeholder="Cari menu..."
-                class="w-full rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] pl-7 pr-2.5 py-1.5 text-xs text-[#3B231A] placeholder:text-[#3B231A]/40 focus:bg-white focus:border-[#C85A28] outline-none" />
-              <i data-lucide="search" class="w-3.5 h-3.5 text-[#3B231A]/40 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+                class="w-full rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] pl-8 pr-3 py-2 text-sm text-[#3B231A] placeholder:text-[#3B231A]/40 focus:bg-white focus:border-[#C85A28] outline-none" />
+              <i data-lucide="search" class="w-4 h-4 text-[#3B231A]/40 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
             </div>
           </div>
 
-          <div id="inputMenuListContainer" class="space-y-2">
+          <div id="inputMenuListContainer" class="space-y-2.5">
             <!-- Dirender via JS -->
           </div>
         </div>
@@ -241,38 +296,38 @@
             </span>
             <input type="date" id="ordersDateInputFilter" onchange="onOrdersDatePickerChange(this.value)"
               title="Pilih tanggal spesifik"
-              class="rounded-lg border border-[#3B231A]/15 bg-[#FAF3E8] px-2 py-1 text-[11px] font-bold text-[#3B231A] focus:border-[#C85A28] outline-none" />
+              class="rounded-lg border border-[#3B231A]/15 bg-[#FAF3E8] px-2.5 py-1.5 text-xs font-bold text-[#3B231A] focus:border-[#C85A28] outline-none" />
           </div>
 
           <!-- Horizontal Scrollable Date Pills -->
-          <div id="ordersDatePillsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div id="ordersDatePillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
             <!-- Pill 'Semua Tanggal' + setiap tanggal unik dari order -->
           </div>
         </div>
 
         <!-- Pencarian Nama Pembeli & Filter Status Bayar -->
-        <div class="space-y-2">
+        <div class="space-y-2.5">
           <div class="relative">
-            <input type="text" id="ordersSearchInput" oninput="renderOrdersTab()" placeholder="Cari nama pembeli atau catatan..."
-              class="w-full rounded-xl border border-[#3B231A]/15 bg-white pl-9 pr-3.5 py-2.5 text-xs font-medium text-[#3B231A] placeholder:text-[#3B231A]/40 focus:border-[#C85A28] outline-none shadow-2xs" />
-            <i data-lucide="search" class="w-4 h-4 text-[#3B231A]/40 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="ordersSearchInput" oninput="renderOrdersTab()" placeholder="Cari nama pembeli, catatan, atau ID struk..."
+              class="w-full rounded-xl border border-[#3B231A]/15 bg-white pl-10 pr-3.5 py-3 text-sm font-medium text-[#3B231A] placeholder:text-[#3B231A]/40 focus:border-[#C85A28] outline-none shadow-2xs" />
+            <i data-lucide="search" class="w-4 h-4 text-[#3B231A]/40 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
           </div>
 
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
             <button type="button" onclick="setOrdersStatusFilter('Semua')" id="ordersPayPill-Semua"
-              class="orders-pay-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#3B231A] text-[#FAF3E8] shrink-0 transition">
+              class="orders-pay-pill px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#3B231A] text-[#FAF3E8] shrink-0 transition">
               Semua
             </button>
             <button type="button" onclick="setOrdersStatusFilter('Belum Bayar')" id="ordersPayPill-Belum Bayar"
-              class="orders-pay-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#3B231A]/70 border border-[#3B231A]/15 shrink-0 transition">
+              class="orders-pay-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-[#3B231A]/75 border border-[#3B231A]/15 shrink-0 transition">
               Belum Bayar
             </button>
             <button type="button" onclick="setOrdersStatusFilter('COD / Diantar')" id="ordersPayPill-COD / Diantar"
-              class="orders-pay-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#3B231A]/70 border border-[#3B231A]/15 shrink-0 transition">
+              class="orders-pay-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-[#3B231A]/75 border border-[#3B231A]/15 shrink-0 transition">
               COD / Diantar
             </button>
             <button type="button" onclick="setOrdersStatusFilter('Lunas')" id="ordersPayPill-Lunas"
-              class="orders-pay-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#3B231A]/70 border border-[#3B231A]/15 shrink-0 transition">
+              class="orders-pay-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-[#3B231A]/75 border border-[#3B231A]/15 shrink-0 transition">
               Lunas
             </button>
           </div>
@@ -280,12 +335,12 @@
 
         <!-- Ringkasan Baris Hasil Filter -->
         <div class="flex items-center justify-between px-1">
-          <span id="ordersFilteredSummaryLabel" class="text-xs font-bold text-[#3B231A]/70">Menampilkan 0 order</span>
-          <span id="ordersFilteredTotalRp" class="text-xs font-extrabold text-[#C85A28]">Rp 0</span>
+          <span id="ordersFilteredSummaryLabel" class="text-xs font-bold text-[#3B231A]/75">Menampilkan 0 order</span>
+          <span id="ordersFilteredTotalRp" class="text-sm font-extrabold text-[#C85A28]">Rp 0</span>
         </div>
 
         <!-- Daftar Kartu Order -->
-        <div id="ordersCardsContainer" class="space-y-3">
+        <div id="ordersCardsContainer" class="space-y-3.5">
           <!-- Dirender via JS -->
         </div>
 
@@ -305,77 +360,77 @@
             </span>
             <input type="date" id="dashDateInputFilter" onchange="onDashDatePickerChange(this.value)"
               title="Pilih tanggal spesifik"
-              class="rounded-lg border border-[#3B231A]/15 bg-[#FAF3E8] px-2 py-1 text-[11px] font-bold text-[#3B231A] focus:border-[#C85A28] outline-none" />
+              class="rounded-lg border border-[#3B231A]/15 bg-[#FAF3E8] px-2.5 py-1.5 text-xs font-bold text-[#3B231A] focus:border-[#C85A28] outline-none" />
           </div>
 
-          <div id="dashDatePillsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div id="dashDatePillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
             <!-- Pill 'Semua Tanggal' + tanggal unik dari order -->
           </div>
         </div>
 
         <!-- Grid KPI Keuangan 2x2 -->
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-3">
           <!-- KPI 1: Total Omzet -->
-          <div class="bg-[#3B231A] text-[#FAF3E8] rounded-2xl p-3.5 shadow-xs">
-            <div class="flex items-center justify-between text-[#FAF3E8]/70 mb-1">
-              <span class="text-[11px] font-semibold">Total Omzet</span>
-              <i data-lucide="wallet" class="w-3.5 h-3.5 text-[#D9A066]"></i>
+          <div class="bg-[#3B231A] text-[#FAF3E8] rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between text-[#FAF3E8]/75 mb-1">
+              <span class="text-xs font-semibold">Total Omzet</span>
+              <i data-lucide="wallet" class="w-4 h-4 text-[#D9A066]"></i>
             </div>
-            <p id="kpiTotalOmzet" class="font-display font-extrabold text-base sm:text-lg text-[#D9A066] truncate">Rp 0</p>
+            <p id="kpiTotalOmzet" class="font-display font-extrabold text-lg text-[#D9A066] truncate">Rp 0</p>
           </div>
 
           <!-- KPI 2: Sudah Lunas (Pistachio Olive) -->
-          <div class="bg-[#7D8C69]/15 border border-[#7D8C69]/35 rounded-2xl p-3.5">
+          <div class="bg-[#7D8C69]/15 border border-[#7D8C69]/35 rounded-2xl p-4">
             <div class="flex items-center justify-between text-[#4F5D3E] mb-1">
-              <span class="text-[11px] font-bold">Sudah Lunas</span>
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#7D8C69]"></i>
+              <span class="text-xs font-bold">Sudah Lunas</span>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#7D8C69]"></i>
             </div>
-            <p id="kpiSudahLunas" class="font-display font-extrabold text-base sm:text-lg text-[#3B472D] truncate">Rp 0</p>
+            <p id="kpiSudahLunas" class="font-display font-extrabold text-lg text-[#3B472D] truncate">Rp 0</p>
           </div>
 
           <!-- KPI 3: Belum Lunas (COD & Tagihan) -->
-          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
             <div class="flex items-center justify-between text-rose-800 mb-1">
-              <span class="text-[11px] font-bold leading-tight">Belum Lunas</span>
-              <i data-lucide="clock" class="w-3.5 h-3.5 text-rose-600"></i>
+              <span class="text-xs font-bold leading-tight">Belum Lunas</span>
+              <i data-lucide="clock" class="w-4 h-4 text-rose-600"></i>
             </div>
-            <p id="kpiBelumLunas" class="font-display font-extrabold text-base sm:text-lg text-rose-900 truncate">Rp 0</p>
-            <p class="text-[10px] font-medium text-rose-700/80 mt-0.5">COD &amp; Tagihan</p>
+            <p id="kpiBelumLunas" class="font-display font-extrabold text-lg text-rose-900 truncate">Rp 0</p>
+            <p class="text-[11px] font-medium text-rose-700/80 mt-0.5">COD &amp; Tagihan</p>
           </div>
 
           <!-- KPI 4: Total Transaksi & Item -->
-          <div class="bg-white border border-[#3B231A]/10 rounded-2xl p-3.5">
+          <div class="bg-white border border-[#3B231A]/10 rounded-2xl p-4">
             <div class="flex items-center justify-between text-[#3B231A]/65 mb-1">
-              <span class="text-[11px] font-bold">Transaksi &amp; Item</span>
-              <i data-lucide="package" class="w-3.5 h-3.5 text-[#C85A28]"></i>
+              <span class="text-xs font-bold">Transaksi &amp; Item</span>
+              <i data-lucide="package" class="w-4 h-4 text-[#C85A28]"></i>
             </div>
-            <p id="kpiOrderAndItems" class="font-display font-extrabold text-base sm:text-lg text-[#3B231A] truncate">0 Order</p>
-            <p id="kpiTotalPcsSub" class="text-[10px] font-bold text-[#C85A28] mt-0.5">0 pcs terjual</p>
+            <p id="kpiOrderAndItems" class="font-display font-extrabold text-lg text-[#3B231A] truncate">0 Order</p>
+            <p id="kpiTotalPcsSub" class="text-[11px] font-bold text-[#C85A28] mt-0.5">0 pcs terjual</p>
           </div>
         </div>
 
         <!-- Section: Dashboard Total Orderan per Produk -->
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#C85A28]/20 space-y-3">
+        <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#C85A28]/20 space-y-3.5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <h2 class="font-display font-extrabold text-sm text-[#3B231A] flex items-center gap-1.5">
+              <h2 class="font-display font-extrabold text-base text-[#3B231A] flex items-center gap-1.5">
                 <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#C85A28]"></i>
                 Total Orderan per Produk
               </h2>
-              <p id="dashProductSubLabel" class="text-[11px] text-[#3B231A]/60 mt-0.5">
+              <p id="dashProductSubLabel" class="text-xs text-[#3B231A]/60 mt-0.5">
                 Rekap jumlah produksi &amp; penjualan tiap menu
               </p>
             </div>
 
             <button type="button" onclick="copyProductionSummaryWA()"
-              class="px-2.5 py-1.5 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] active:scale-95 text-white text-[11px] font-extrabold flex items-center gap-1 shrink-0 shadow-2xs transition">
+              class="px-3 py-2 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] active:scale-95 text-white text-xs font-extrabold flex items-center gap-1.5 shrink-0 shadow-2xs transition">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              Salin Rekap Produksi WA
+              Salin Rekap WA
             </button>
           </div>
 
           <!-- List Analytics Card per Produk -->
-          <div id="dashProductRankingList" class="space-y-2.5">
+          <div id="dashProductRankingList" class="space-y-3">
             <!-- Dirender via JS -->
           </div>
         </div>
@@ -388,13 +443,13 @@
       <section id="section-backup" class="hidden space-y-4 animate-in">
 
         <!-- Banner Peringatan Penting Backup -->
-        <div class="bg-[#D9A066]/20 border border-[#D9A066] rounded-2xl p-3.5 flex items-start gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-[#D9A066]/30 text-[#3B231A] flex items-center justify-center shrink-0 mt-0.5">
-            <i data-lucide="shield-alert" class="w-4 h-4"></i>
+        <div class="bg-[#D9A066]/20 border border-[#D9A066] rounded-2xl p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#D9A066]/35 text-[#3B231A] flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
           </div>
           <div class="text-xs text-[#3B231A] leading-relaxed">
-            <p class="font-extrabold">Biasakan Download Backup Setelah Tutup PO</p>
-            <p class="text-[#3B231A]/80 mt-0.5">
+            <p class="font-extrabold text-sm">Biasakan Download Backup Setelah Tutup PO</p>
+            <p class="text-[#3B231A]/80 mt-1">
               Data tersimpan di memori browser HP ini. Unduh file backup JSON/Excel secara rutin agar data tidak hilang saat membersihkan cache browser.
             </p>
           </div>
@@ -406,39 +461,39 @@
             <i data-lucide="instagram" class="w-4 h-4 text-[#C85A28]"></i>
             Akun Instagram di Struk
           </h2>
-          <p class="text-[11px] text-[#3B231A]/65">
+          <p class="text-xs text-[#3B231A]/65">
             Tampil di bagian paling bawah setiap gambar struk PNG yang dicetak.
           </p>
           <div class="flex gap-2">
             <input type="text" id="igHandleInput" placeholder="@hazelycious"
-              class="flex-1 min-w-0 rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] px-3 py-2 text-xs font-bold text-[#3B231A] focus:bg-white focus:border-[#C85A28] outline-none" />
+              class="flex-1 min-w-0 rounded-xl border border-[#3B231A]/15 bg-[#FAF3E8] px-3.5 py-2.5 text-sm font-bold text-[#3B231A] focus:bg-white focus:border-[#C85A28] outline-none" />
             <button type="button" onclick="saveIgHandle()"
-              class="px-3.5 py-2 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] text-white font-extrabold text-xs shrink-0 active:scale-95 transition">
+              class="px-4 py-2.5 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] text-white font-extrabold text-xs shrink-0 active:scale-95 transition">
               Simpan IG
             </button>
           </div>
         </div>
 
         <!-- Kartu Export, Backup & Restore -->
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#3B231A]/10 space-y-2.5">
-          <h2 class="font-display font-extrabold text-sm text-[#3B231A] flex items-center gap-1.5 mb-1">
+        <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#3B231A]/10 space-y-3">
+          <h2 class="font-display font-extrabold text-sm text-[#3B231A] flex items-center gap-1.5">
             <i data-lucide="database" class="w-4 h-4 text-[#C85A28]"></i>
             Export &amp; Cadangan Data
           </h2>
 
           <button type="button" onclick="exportOrdersToCSV()"
-            class="w-full py-3 px-4 rounded-xl bg-[#7D8C69] hover:bg-[#6A7858] active:scale-[0.99] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition">
+            class="w-full py-3.5 px-4 rounded-xl bg-[#7D8C69] hover:bg-[#6A7858] active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-2xs transition">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
             Export Excel (CSV)
           </button>
 
           <button type="button" onclick="downloadBackupJSON()"
-            class="w-full py-3 px-4 rounded-xl bg-[#3B231A] hover:bg-[#2A1811] active:scale-[0.99] text-[#FAF3E8] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition">
+            class="w-full py-3.5 px-4 rounded-xl bg-[#3B231A] hover:bg-[#2A1811] active:scale-[0.99] text-[#FAF3E8] font-bold text-sm flex items-center justify-center gap-2 shadow-2xs transition">
             <i data-lucide="download" class="w-4 h-4"></i>
             Download Backup (JSON)
           </button>
 
-          <label class="w-full py-3 px-4 rounded-xl bg-[#FAF3E8] hover:bg-[#3B231A]/5 active:scale-[0.99] text-[#3B231A] border-2 border-dashed border-[#3B231A]/25 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition">
+          <label class="w-full py-3.5 px-4 rounded-xl bg-[#FAF3E8] hover:bg-[#3B231A]/5 active:scale-[0.99] text-[#3B231A] border-2 border-dashed border-[#3B231A]/25 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition">
             <i data-lucide="upload" class="w-4 h-4 text-[#C85A28]"></i>
             <span>Restore Backup (JSON)</span>
             <input type="file" id="restoreBackupFileInput" accept=".json,application/json" onchange="restoreBackupJSON(event)" class="hidden" />
@@ -452,34 +507,34 @@
               <i data-lucide="list-plus" class="w-4 h-4 text-[#C85A28]"></i>
               Kelola Daftar Menu
             </h2>
-            <span id="manageMenuCountBadge" class="text-[11px] font-bold bg-[#FAF3E8] text-[#3B231A]/75 px-2.5 py-0.5 rounded-full border border-[#3B231A]/10">
+            <span id="manageMenuCountBadge" class="text-xs font-bold bg-[#FAF3E8] text-[#3B231A]/75 px-3 py-1 rounded-full border border-[#3B231A]/10">
               13 Menu
             </span>
           </div>
 
           <!-- Form Tambah Menu Baru -->
-          <div class="bg-[#FAF3E8] p-3 rounded-xl border border-[#3B231A]/10 space-y-2">
+          <div class="bg-[#FAF3E8] p-3.5 rounded-xl border border-[#3B231A]/10 space-y-2.5">
             <p class="text-[11px] font-extrabold text-[#3B231A]/75 uppercase tracking-wider">Tambah Produk Baru</p>
             <div class="flex gap-2">
               <input type="text" id="newMenuNameInput" placeholder="Nama produk..."
-                class="flex-1 min-w-0 rounded-xl border border-[#3B231A]/15 bg-white px-3 py-2 text-xs font-medium text-[#3B231A] focus:border-[#C85A28] outline-none" />
+                class="flex-1 min-w-0 rounded-xl border border-[#3B231A]/15 bg-white px-3 py-2.5 text-sm font-medium text-[#3B231A] focus:border-[#C85A28] outline-none" />
               <input type="number" id="newMenuPriceInput" placeholder="Harga"
-                class="w-24 rounded-xl border border-[#3B231A]/15 bg-white px-3 py-2 text-xs font-medium text-[#3B231A] focus:border-[#C85A28] outline-none" />
+                class="w-28 rounded-xl border border-[#3B231A]/15 bg-white px-3 py-2.5 text-sm font-medium text-[#3B231A] focus:border-[#C85A28] outline-none" />
               <button type="button" onclick="addNewMenuItem()"
-                class="px-3 py-2 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] text-white font-extrabold text-xs shrink-0 active:scale-95 transition">
+                class="px-3.5 py-2.5 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] text-white font-extrabold text-xs shrink-0 active:scale-95 transition">
                 + Tambah
               </button>
             </div>
           </div>
 
           <!-- Daftar Menu Saat Ini -->
-          <div id="manageMenuItemsContainer" class="space-y-2 max-h-80 overflow-y-auto pr-0.5">
+          <div id="manageMenuItemsContainer" class="space-y-2.5 max-h-96 overflow-y-auto pr-0.5">
             <!-- Dirender via JS -->
           </div>
         </div>
 
         <!-- Danger Zone: Reset Semua Order -->
-        <div class="bg-rose-50/90 rounded-2xl p-4 border border-rose-200 space-y-2.5">
+        <div class="bg-rose-50/90 rounded-2xl p-4 border border-rose-200 space-y-3">
           <div class="flex items-center gap-2 text-rose-800">
             <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
             <h3 class="font-display font-extrabold text-sm">Zona Bahaya: Reset Semua Order</h3>
@@ -489,9 +544,9 @@
           </p>
           <div class="flex gap-2">
             <input type="text" id="resetOrderConfirmInput" oninput="checkResetInput()" placeholder="Ketik RESET"
-              class="flex-1 rounded-xl border border-rose-300 bg-white px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-rose-900 focus:outline-none" />
+              class="flex-1 rounded-xl border border-rose-300 bg-white px-3.5 py-2.5 text-sm font-extrabold uppercase tracking-wider text-rose-900 focus:outline-none" />
             <button type="button" id="btnConfirmResetOrders" disabled onclick="executeResetAllOrders()"
-              class="px-4 py-2 rounded-xl bg-rose-600 disabled:bg-rose-300 text-white font-extrabold text-xs shrink-0 transition">
+              class="px-4 py-2.5 rounded-xl bg-rose-600 disabled:bg-rose-300 text-white font-extrabold text-xs shrink-0 transition">
               Reset Semua Order
             </button>
           </div>
@@ -502,28 +557,28 @@
     </main>
 
     <!-- ================= STICKY BOTTOM CART BAR (MUNCUL SAAT ADA ITEM / EDIT) ================= -->
-    <div id="stickyCartBar" class="hidden fixed bottom-[66px] left-1/2 -translate-x-1/2 w-full max-w-[480px] px-3 pb-2 z-30 pointer-events-none">
-      <div class="pointer-events-auto bg-[#3B231A] text-[#FAF3E8] rounded-2xl p-3.5 shadow-xl border border-[#FAF3E8]/10 space-y-2.5 animate-in">
+    <div id="stickyCartBar" class="hidden fixed bottom-[72px] left-1/2 -translate-x-1/2 w-full max-w-[640px] px-3 pb-2 z-30 pointer-events-none">
+      <div class="pointer-events-auto bg-[#3B231A] text-[#FAF3E8] rounded-2xl p-4 shadow-xl border border-[#FAF3E8]/10 space-y-3 animate-in">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] text-[#FAF3E8]/75 font-medium block">
+            <span class="text-xs text-[#FAF3E8]/75 font-medium block">
               Total (<span id="stickyTotalQty" class="font-bold text-white">0</span> item) • <span id="stickyDateShort" class="text-[#D9A066] font-semibold">Hari Ini</span>
             </span>
-            <span id="stickyTotalAmount" class="font-display font-extrabold text-xl text-[#D9A066]">Rp 0</span>
+            <span id="stickyTotalAmount" class="font-display font-extrabold text-2xl text-[#D9A066]">Rp 0</span>
           </div>
-          <span id="stickyStatusPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
+          <span id="stickyStatusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
             Belum Bayar
           </span>
         </div>
 
-        <div class="grid grid-cols-5 gap-2">
+        <div class="grid grid-cols-5 gap-2.5">
           <button type="button" onclick="saveCurrentOrder(false)"
-            class="col-span-2 py-3 px-2 rounded-xl bg-[#FAF3E8]/12 hover:bg-[#FAF3E8]/20 active:scale-[0.98] text-[#FAF3E8] font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            class="col-span-2 py-3.5 px-3 rounded-xl bg-[#FAF3E8]/15 hover:bg-[#FAF3E8]/25 active:scale-[0.98] text-[#FAF3E8] font-bold text-sm flex items-center justify-center gap-1.5 transition">
             <i data-lucide="check" class="w-4 h-4"></i>
             <span id="btnSaveSimpleText">Simpan</span>
           </button>
           <button type="button" onclick="saveCurrentOrder(true)"
-            class="col-span-3 py-3 px-2 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] active:scale-[0.98] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md transition">
+            class="col-span-3 py-3.5 px-3 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] active:scale-[0.98] text-white font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-md transition">
             <i data-lucide="receipt" class="w-4 h-4"></i>
             <span id="btnSaveStrukText">Simpan &amp; Struk</span>
           </button>
@@ -532,31 +587,31 @@
     </div>
 
     <!-- ================= FIXED BOTTOM NAVIGATION BAR (4 TAB) ================= -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-[#3B231A]/10 px-2 py-1.5 z-40">
-      <div class="grid grid-cols-4 gap-1">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[640px] bg-white/95 backdrop-blur-md border-t border-[#3B231A]/10 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-40">
+      <div class="grid grid-cols-4 gap-1.5">
         <button type="button" onclick="switchTab('input')" id="navTab-input"
           class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#C85A28] bg-[#C85A28]/10 font-extrabold transition">
           <i data-lucide="plus-circle" class="w-5 h-5 mb-0.5"></i>
-          <span class="text-[11px]">Input</span>
+          <span class="text-xs">Input</span>
         </button>
 
         <button type="button" onclick="switchTab('orders')" id="navTab-orders"
-          class="nav-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#3B231A]/60 hover:bg-[#FAF3E8] font-semibold transition">
+          class="nav-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#3B231A]/65 hover:bg-[#FAF3E8] font-semibold transition">
           <i data-lucide="clipboard-list" class="w-5 h-5 mb-0.5"></i>
-          <span class="text-[11px]">Order</span>
-          <span id="navUnpaidBadge" class="hidden absolute top-1.5 right-4 min-w-[17px] h-[17px] px-1 rounded-full bg-[#C85A28] text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+          <span class="text-xs">Order</span>
+          <span id="navUnpaidBadge" class="hidden absolute top-1.5 right-4 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C85A28] text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
         </button>
 
         <button type="button" onclick="switchTab('dashboard')" id="navTab-dashboard"
-          class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#3B231A]/60 hover:bg-[#FAF3E8] font-semibold transition">
+          class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#3B231A]/65 hover:bg-[#FAF3E8] font-semibold transition">
           <i data-lucide="bar-chart-2" class="w-5 h-5 mb-0.5"></i>
-          <span class="text-[11px]">Dashboard</span>
+          <span class="text-xs">Dashboard</span>
         </button>
 
         <button type="button" onclick="switchTab('backup')" id="navTab-backup"
-          class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#3B231A]/60 hover:bg-[#FAF3E8] font-semibold transition">
+          class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#3B231A]/65 hover:bg-[#FAF3E8] font-semibold transition">
           <i data-lucide="database-backup" class="w-5 h-5 mb-0.5"></i>
-          <span class="text-[11px]">Backup &amp; Menu</span>
+          <span class="text-xs">Backup &amp; Menu</span>
         </button>
       </div>
     </nav>
@@ -564,28 +619,28 @@
   </div>
 
   <!-- ================= MODAL PREVIEW STRUK PNG & SHARE WA ================= -->
-  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-[#3B231A]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
-    <div class="bg-[#FAF3E8] w-full max-w-[440px] rounded-3xl p-4 sm:p-5 shadow-2xl animate-in space-y-3.5 max-h-[92vh] flex flex-col border border-[#3B231A]/15">
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-[#3B231A]/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#FAF3E8] w-full max-w-[460px] rounded-3xl p-4 sm:p-5 shadow-2xl animate-in space-y-3.5 max-h-[92vh] flex flex-col border border-[#3B231A]/15">
       <div class="flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-[#7D8C69]/20 text-[#4F5D3E] flex items-center justify-center">
-            <i data-lucide="receipt" class="w-4 h-4"></i>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#7D8C69]/20 text-[#4F5D3E] flex items-center justify-center">
+            <i data-lucide="receipt" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-display font-extrabold text-sm text-[#3B231A]">Struk Tagihan Siap Kirim</h3>
-            <p id="receiptModalIdSubtitle" class="text-[11px] font-semibold text-[#C85A28]">ID # HZL-0812-01</p>
+            <h3 class="font-display font-extrabold text-base text-[#3B231A]">Struk Tagihan Siap Kirim</h3>
+            <p id="receiptModalIdSubtitle" class="text-xs font-semibold text-[#C85A28]">ID # HZL-0812-01</p>
           </div>
         </div>
-        <button type="button" onclick="closeModal('receiptModal')" class="p-1.5 rounded-full bg-white text-[#3B231A]/60 hover:text-[#3B231A] border border-[#3B231A]/10">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button type="button" onclick="closeModal('receiptModal')" class="p-2 rounded-full bg-white text-[#3B231A]/65 hover:text-[#3B231A] border border-[#3B231A]/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Area Preview Gambar Struk PNG (Bisa ditekan lama / Long-press di iPhone) -->
+      <!-- Area Preview Gambar Struk PNG -->
       <div class="flex-1 overflow-y-auto bg-[#E5DDD0] rounded-2xl p-3 border border-[#3B231A]/10 flex flex-col items-center justify-start">
         <img id="receiptPreviewImg" src="" alt="Preview Struk Hazelycious"
-          class="w-full max-w-[330px] h-auto rounded-md shadow-md bg-[#F7F5F0]" />
-        <p class="text-[10px] text-[#3B231A]/60 mt-2 text-center">
+          class="w-full max-w-[350px] h-auto rounded-md shadow-md bg-[#F9F7F2]" />
+        <p class="text-[11px] text-[#3B231A]/65 mt-2.5 text-center">
           Tips iPhone: Bisa juga tahan gambar struk di atas lalu pilih <strong>Simpan ke Foto</strong>.
         </p>
       </div>
@@ -593,21 +648,21 @@
       <!-- Tombol Aksi Utama: Share PNG ke WA, Simpan PNG, & Cadangan Copy Teks -->
       <div class="space-y-2 shrink-0">
         <button type="button" onclick="shareReceiptPNG()"
-          class="w-full py-3 px-4 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition">
+          class="w-full py-3.5 px-4 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition">
           <i data-lucide="share-2" class="w-4 h-4"></i>
           Share / Kirim Gambar ke WA
         </button>
 
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="downloadReceiptPNG()"
-            class="py-2.5 px-3 rounded-xl bg-[#3B231A] hover:bg-[#2A1811] text-[#FAF3E8] font-bold text-xs flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            class="py-3 px-3 rounded-xl bg-[#3B231A] hover:bg-[#2A1811] text-[#FAF3E8] font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
             Simpan PNG
           </button>
           <button type="button" onclick="copyFallbackReceiptText()"
-            class="py-2.5 px-3 rounded-xl bg-white hover:bg-[#3B231A]/5 border border-[#3B231A]/15 text-[#3B231A] font-bold text-xs flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            Copy Teks Cadangan
+            class="py-3 px-3 rounded-xl bg-white hover:bg-[#3B231A]/5 border border-[#3B231A]/15 text-[#3B231A] font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            Salin Teks Cadangan
           </button>
         </div>
       </div>
@@ -616,7 +671,7 @@
 
   <!-- ================= TOAST NOTIFICATION ================= -->
   <div id="toastNotification" class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-3 transition-all duration-300">
-    <div class="bg-[#3B231A] text-[#FAF3E8] text-xs font-bold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 border border-[#FAF3E8]/15">
+    <div class="bg-[#3B231A] text-[#FAF3E8] text-xs font-bold px-4 py-3 rounded-full shadow-xl flex items-center gap-2 border border-[#FAF3E8]/15">
       <i data-lucide="sparkles" class="w-4 h-4 text-[#D9A066]"></i>
       <span id="toastNotificationText">Tersimpan!</span>
     </div>
@@ -867,7 +922,9 @@
       renderOrdersTab();
       renderDashboardTab();
       renderBackupAndMenuTab();
-      lucide.createIcons();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
     }
 
     // =========================================================
@@ -933,8 +990,8 @@
       const tomorrowISO = getLocalISODate(1);
       const dayAfterISO = getLocalISODate(2);
 
-      const activeClass = 'quick-date-pill py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-[#C85A28] bg-[#C85A28]/10 text-[#C85A28] transition';
-      const inactiveClass = 'quick-date-pill py-2 px-2 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-[#3B231A]/5 transition';
+      const activeClass = 'quick-date-pill py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 border-[#C85A28] bg-[#C85A28]/10 text-[#C85A28] transition';
+      const inactiveClass = 'quick-date-pill py-2.5 px-2 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-[#3B231A]/5 transition';
 
       document.getElementById('quickDate-0').className = (currentVal === todayISO) ? activeClass : inactiveClass;
       document.getElementById('quickDate-1').className = (currentVal === tomorrowISO) ? activeClass : inactiveClass;
@@ -960,14 +1017,14 @@
         const s = btn.getAttribute('data-pay');
         if (s === status) {
           if (status === 'Belum Bayar') {
-            btn.className = 'input-pay-btn py-2.5 px-1.5 rounded-xl text-xs font-extrabold border-2 border-rose-500 bg-rose-50 text-rose-700 transition text-center leading-tight';
+            btn.className = 'input-pay-btn py-3 px-1.5 rounded-xl text-xs font-extrabold border-2 border-rose-500 bg-rose-50 text-rose-700 transition text-center leading-tight';
           } else if (status === 'COD / Diantar') {
-            btn.className = 'input-pay-btn py-2.5 px-1.5 rounded-xl text-xs font-extrabold border-2 border-blue-500 bg-blue-50 text-blue-700 transition text-center leading-tight';
+            btn.className = 'input-pay-btn py-3 px-1.5 rounded-xl text-xs font-extrabold border-2 border-blue-500 bg-blue-50 text-blue-700 transition text-center leading-tight';
           } else {
-            btn.className = 'input-pay-btn py-2.5 px-1.5 rounded-xl text-xs font-extrabold border-2 border-[#7D8C69] bg-[#7D8C69]/15 text-[#3B472D] transition text-center leading-tight';
+            btn.className = 'input-pay-btn py-3 px-1.5 rounded-xl text-xs font-extrabold border-2 border-[#7D8C69] bg-[#7D8C69]/15 text-[#3B472D] transition text-center leading-tight';
           }
         } else {
-          btn.className = 'input-pay-btn py-2.5 px-1.5 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/70 hover:bg-[#3B231A]/5 transition text-center leading-tight';
+          btn.className = 'input-pay-btn py-3 px-1.5 rounded-xl text-xs font-bold border border-[#3B231A]/15 bg-[#FAF3E8] text-[#3B231A]/75 hover:bg-[#3B231A]/5 transition text-center leading-tight';
         }
       });
       updateStickyCartBar();
@@ -979,7 +1036,7 @@
       const filtered = menus.filter(m => m.name.toLowerCase().includes(query));
 
       if (filtered.length === 0) {
-        container.innerHTML = `<p class="text-xs text-[#3B231A]/50 text-center py-6">Menu tidak ditemukan.</p>`;
+        container.innerHTML = `<p class="text-sm text-[#3B231A]/50 text-center py-6">Menu tidak ditemukan.</p>`;
         return;
       }
 
@@ -991,25 +1048,25 @@
           : 'border-[#3B231A]/10 bg-[#FAF3E8]/75';
 
         return `
-          <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl border ${selectedStyle} transition">
+          <div class="flex items-center justify-between gap-2.5 p-3.5 rounded-2xl border ${selectedStyle} transition">
             <div class="min-w-0 flex-1">
-              <p class="font-bold text-sm text-[#3B231A] leading-snug">${item.name}</p>
-              <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-                <span class="text-xs font-extrabold text-[#C85A28]">${formatRupiah(item.price)}</span>
-                ${qty > 0 ? `<span class="text-[11px] font-bold text-[#3B472D] bg-[#7D8C69]/20 px-2 py-0.5 rounded-md">Subtotal: ${formatRupiah(subtotal)}</span>` : ''}
+              <p class="font-bold text-sm sm:text-base text-[#3B231A] leading-snug">${item.name}</p>
+              <div class="flex items-center gap-2 mt-1 flex-wrap">
+                <span class="text-xs sm:text-sm font-extrabold text-[#C85A28]">${formatRupiah(item.price)}</span>
+                ${qty > 0 ? `<span class="text-xs font-bold text-[#3B472D] bg-[#7D8C69]/20 px-2 py-0.5 rounded-md">Subtotal: ${formatRupiah(subtotal)}</span>` : ''}
               </div>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="adjustCartQty('${item.id}', -1)"
-                class="w-10 h-10 rounded-xl bg-white border border-[#3B231A]/15 text-[#3B231A] font-extrabold text-lg flex items-center justify-center active:scale-90 shadow-2xs transition">
+                class="w-11 h-11 rounded-xl bg-white border border-[#3B231A]/15 text-[#3B231A] font-extrabold text-xl flex items-center justify-center active:scale-90 shadow-2xs transition">
                 −
               </button>
-              <span class="w-6 text-center font-display font-extrabold text-sm ${qty > 0 ? 'text-[#C85A28]' : 'text-[#3B231A]/35'}">
+              <span class="w-7 text-center font-display font-extrabold text-base ${qty > 0 ? 'text-[#C85A28]' : 'text-[#3B231A]/35'}">
                 ${qty}
               </span>
               <button type="button" onclick="adjustCartQty('${item.id}', 1)"
-                class="w-10 h-10 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] text-white font-extrabold text-lg flex items-center justify-center active:scale-90 shadow-xs transition">
+                class="w-11 h-11 rounded-xl bg-[#C85A28] hover:bg-[#A8461B] text-white font-extrabold text-xl flex items-center justify-center active:scale-90 shadow-xs transition">
                 +
               </button>
             </div>
@@ -1057,11 +1114,11 @@
       const pill = document.getElementById('stickyStatusPill');
       pill.textContent = inputPaymentStatus;
       if (inputPaymentStatus === 'Lunas') {
-        pill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#7D8C69]/30 text-[#E5EED9] border border-[#7D8C69]/60';
+        pill.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#7D8C69]/30 text-[#E5EED9] border border-[#7D8C69]/60';
       } else if (inputPaymentStatus === 'COD / Diantar') {
-        pill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30';
+        pill.className = 'text-xs font-bold px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30';
       } else {
-        pill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30';
+        pill.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30';
       }
     }
 
@@ -1114,7 +1171,7 @@
       switchTab('input');
       renderInputMenuList();
       updateStickyCartBar();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function cancelEditOrder() {
@@ -1204,7 +1261,7 @@
     }
 
     // =========================================================
-    // GENERATOR GAMBAR STRUK THERMAL PNG (HTML5 CANVAS HIGH-DPI)
+    // GENERATOR GAMBAR STRUK THERMAL PNG (HTML5 CANVAS 1200PX)
     // =========================================================
     function wrapMonospaceLines(ctx, text, maxWidth) {
       const words = text.split(' ');
@@ -1226,9 +1283,9 @@
 
     function drawDottedLine(ctx, x1, x2, y) {
       ctx.save();
-      ctx.fillStyle = '#181818';
-      const dotRadius = 2.1;
-      const step = 11;
+      ctx.fillStyle = '#141414';
+      const dotRadius = 2.6;
+      const step = 14;
       for (let x = x1; x <= x2; x += step) {
         ctx.beginPath();
         ctx.arc(x, y, dotRadius, 0, Math.PI * 2);
@@ -1239,16 +1296,15 @@
 
     function renderThermalReceiptCanvas(order) {
       const receiptId = ensureOrderHasReceiptId(order);
-      const width = 900; // Resolusi tajam (2x Retina)
-      const padX = 68;
+      const width = 1200; // Ultra-tajam untuk layar Retina iPhone
+      const padX = 88;
       const contentWidth = width - padX * 2;
-      const priceColWidth = 240;
-      const itemTextMaxWidth = contentWidth - priceColWidth - 20;
+      const priceColWidth = 320;
+      const itemTextMaxWidth = contentWidth - priceColWidth - 26;
 
-      // Kanvas sementara untuk mengukur tinggi dinamis
       const measureCanvas = document.createElement('canvas');
       const mCtx = measureCanvas.getContext('2d');
-      mCtx.font = '500 28px "Courier New", Courier, monospace';
+      mCtx.font = '600 36px "Courier New", Courier, monospace';
 
       const wrappedItems = (order.items || []).map(it => {
         const label = `${it.qty} ${(it.name || '').toUpperCase()}`;
@@ -1257,22 +1313,21 @@
         return { lines, lineTotal };
       });
 
-      const lineHeight = 40;
-      const itemGap = 16;
+      const lineHeight = 52;
+      const itemGap = 20;
       let itemsBlockHeight = 0;
       wrappedItems.forEach((wi, idx) => {
         itemsBlockHeight += wi.lines.length * lineHeight;
         if (idx < wrappedItems.length - 1) itemsBlockHeight += itemGap;
       });
 
-      // Hitung tinggi total struk lurus & full
-      const topPad = 74;
-      const headerHeight = 250; // ID + Brand + Tanggal + To
-      const divider1Gap = 44;
-      const divider2Gap = 48;
-      const summaryHeight = 128; // SUBTOTAL + TOTAL
-      const divider3Gap = 48;
-      const footerHeight = 96; // IG handle
+      const topPad = 96;
+      const headerHeight = 325;
+      const divider1Gap = 56;
+      const divider2Gap = 62;
+      const summaryHeight = 166;
+      const divider3Gap = 62;
+      const footerHeight = 124;
 
       const totalHeight = topPad + headerHeight + divider1Gap + itemsBlockHeight + divider2Gap + summaryHeight + divider3Gap + footerHeight;
 
@@ -1281,14 +1336,14 @@
       canvas.height = totalHeight;
       const ctx = canvas.getContext('2d');
 
-      // 1. Latar kertas thermal putih gading (#F7F5F0) + tekstur serat tipis
-      ctx.fillStyle = '#F7F5F0';
+      // 1. Latar kertas thermal putih gading (#F9F7F2) + tekstur halus
+      ctx.fillStyle = '#F9F7F2';
       ctx.fillRect(0, 0, width, totalHeight);
 
-      ctx.fillStyle = 'rgba(40, 35, 28, 0.022)';
-      for (let i = 0; i < 4500; i++) {
-        const gx = (i * 197) % width;
-        const gy = (i * 313) % totalHeight;
+      ctx.fillStyle = 'rgba(40, 35, 28, 0.02)';
+      for (let i = 0; i < 6000; i++) {
+        const gx = (i * 223) % width;
+        const gy = (i * 347) % totalHeight;
         ctx.fillRect(gx, gy, 2, 2);
       }
 
@@ -1298,30 +1353,30 @@
       // 2. ID Transaksi Unik di Paling Atas
       let y = topPad;
       ctx.textAlign = 'center';
-      ctx.font = '600 27px "Courier New", Courier, monospace';
+      ctx.font = '600 35px "Courier New", Courier, monospace';
       ctx.fillText(`ID # ${receiptId}`, width / 2, y);
 
       // 3. Nama Brand Besar & Tegas
-      y += 74;
-      ctx.font = '800 58px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+      y += 96;
+      ctx.font = '800 76px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.fillText((storeName || 'HAZELYCIOUS').toUpperCase(), width / 2, y);
 
       // 4. Tanggal & Nama Pemesan
-      y += 76;
-      ctx.font = '600 27px "Courier New", Courier, monospace';
+      y += 98;
+      ctx.font = '600 35px "Courier New", Courier, monospace';
       ctx.fillText(`TANGGAL: ${formatDateSlashDDMMYYYY(order.orderDate)}`, width / 2, y);
 
-      y += 40;
+      y += 52;
       ctx.fillText(`TO: ${(order.customerName || '-').toUpperCase()}`, width / 2, y);
 
       // 5. Garis Putus-Putus Atas
-      y += 50;
+      y += 64;
       drawDottedLine(ctx, padX, width - padX, y);
 
       // 6. Rincian Item Pesanan
-      y += 46;
+      y += 60;
       wrappedItems.forEach((wi, idx) => {
-        ctx.font = '600 28px "Courier New", Courier, monospace';
+        ctx.font = '600 36px "Courier New", Courier, monospace';
         ctx.textAlign = 'left';
         wi.lines.forEach((lineStr, lIdx) => {
           ctx.fillText(lineStr, padX, y + lIdx * lineHeight);
@@ -1337,30 +1392,30 @@
       });
 
       // 7. Garis Putus-Putus Tengah
-      y += 38;
+      y += 50;
       drawDottedLine(ctx, padX, width - padX, y);
 
       // 8. Subtotal & Total (Kanan Bawah)
-      y += 48;
-      const labelRightX = width - padX - 245;
+      y += 62;
+      const labelRightX = width - padX - 320;
       ctx.textAlign = 'right';
-      ctx.font = '600 28px "Courier New", Courier, monospace';
+      ctx.font = '600 36px "Courier New", Courier, monospace';
       ctx.fillText('SUBTOTAL', labelRightX, y);
       ctx.fillText(formatRupiah(order.totalAmount), width - padX, y);
 
-      y += 48;
-      ctx.font = '800 32px "Courier New", Courier, monospace';
+      y += 62;
+      ctx.font = '800 42px "Courier New", Courier, monospace';
       ctx.fillText('TOTAL', labelRightX, y);
       ctx.fillText(formatRupiah(order.totalAmount), width - padX, y);
 
       // 9. Garis Putus-Putus Bawah
-      y += 52;
+      y += 66;
       drawDottedLine(ctx, padX, width - padX, y);
 
       // 10. Footer Akun IG
-      y += 54;
+      y += 70;
       ctx.textAlign = 'center';
-      ctx.font = '600 28px "Courier New", Courier, monospace';
+      ctx.font = '600 36px "Courier New", Courier, monospace';
       ctx.fillText(`IG: ${igHandle || '@hazelycious'}`, width / 2, y);
 
       return canvas;
@@ -1403,7 +1458,7 @@
       }, 'image/png');
 
       document.getElementById('receiptModal').classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     async function shareReceiptPNG() {
@@ -1428,7 +1483,6 @@
         if (err && err.name === 'AbortError') return;
       }
 
-      // Fallback otomatis jika browser tidak mendukung file share
       downloadReceiptPNG();
       showToast('Gambar PNG diunduh, siap dikirim ke WA!');
     }
@@ -1468,8 +1522,8 @@
       const uniqueDates = getSortedUniqueOrderDates();
 
       const allPillClass = activeFilter === 'ALL'
-        ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#C85A28] text-white shrink-0 shadow-2xs transition'
-        : 'px-3 py-1.5 rounded-full text-xs font-bold bg-[#FAF3E8] text-[#3B231A]/75 border border-[#3B231A]/15 hover:bg-[#3B231A]/5 shrink-0 transition';
+        ? 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#C85A28] text-white shrink-0 shadow-2xs transition'
+        : 'px-3.5 py-2 rounded-full text-xs font-bold bg-[#FAF3E8] text-[#3B231A]/75 border border-[#3B231A]/15 hover:bg-[#3B231A]/5 shrink-0 transition';
 
       let html = `
         <button type="button" onclick="${onClickFnName}('ALL')" class="${allPillClass}">
@@ -1480,8 +1534,8 @@
       html += uniqueDates.map(item => {
         const isSelected = activeFilter === item.date;
         const pillClass = isSelected
-          ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#C85A28] text-white shrink-0 shadow-2xs transition'
-          : 'px-3 py-1.5 rounded-full text-xs font-bold bg-[#FAF3E8] text-[#3B231A]/75 border border-[#3B231A]/15 hover:bg-[#3B231A]/5 shrink-0 transition';
+          ? 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#C85A28] text-white shrink-0 shadow-2xs transition'
+          : 'px-3.5 py-2 rounded-full text-xs font-bold bg-[#FAF3E8] text-[#3B231A]/75 border border-[#3B231A]/15 hover:bg-[#3B231A]/5 shrink-0 transition';
 
         return `
           <button type="button" onclick="${onClickFnName}('${item.date}')" class="${pillClass}">
@@ -1508,9 +1562,9 @@
       ordersStatusFilter = status;
       document.querySelectorAll('.orders-pay-pill').forEach(pill => {
         if (pill.id === `ordersPayPill-${status}`) {
-          pill.className = 'orders-pay-pill px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#3B231A] text-[#FAF3E8] shrink-0 transition';
+          pill.className = 'orders-pay-pill px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#3B231A] text-[#FAF3E8] shrink-0 transition';
         } else {
-          pill.className = 'orders-pay-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#3B231A]/70 border border-[#3B231A]/15 shrink-0 transition';
+          pill.className = 'orders-pay-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-[#3B231A]/75 border border-[#3B231A]/15 shrink-0 transition';
         }
       });
       renderOrdersTab();
@@ -1564,9 +1618,9 @@
         const displayReceiptId = order.receiptId || '';
 
         const itemsListHtml = (order.items || []).map(it => `
-          <div class="flex items-center justify-between text-xs text-[#3B231A]/85">
+          <div class="flex items-center justify-between text-xs sm:text-sm text-[#3B231A]/85">
             <span><strong class="text-[#3B231A]">${it.qty}x</strong> ${it.name}</span>
-            <span class="font-semibold text-[#3B231A]/70">${formatRupiah(it.price * it.qty)}</span>
+            <span class="font-semibold text-[#3B231A]/75">${formatRupiah(it.price * it.qty)}</span>
           </div>
         `).join('');
 
@@ -1575,15 +1629,15 @@
             <!-- Baris Atas: Badge Tanggal + ID Struk + Status Bayar 1-Tap -->
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#C85A28]/10 text-[#C85A28] text-[11px] font-extrabold">
-                  <i data-lucide="calendar" class="w-3 h-3"></i>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#C85A28]/10 text-[#C85A28] text-xs font-extrabold">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
                   ${formatDateLongID(order.orderDate)}
                 </span>
-                ${displayReceiptId ? `<span class="text-[10px] font-mono font-bold text-[#3B231A]/55 bg-[#FAF3E8] px-2 py-0.5 rounded-md border border-[#3B231A]/10">${displayReceiptId}</span>` : ''}
+                ${displayReceiptId ? `<span class="text-[11px] font-mono font-bold text-[#3B231A]/60 bg-[#FAF3E8] px-2 py-0.5 rounded-md border border-[#3B231A]/10">${displayReceiptId}</span>` : ''}
               </div>
 
               <button type="button" onclick="cycleOrderPaymentStatus('${order.id}')" title="Ketuk untuk ganti status bayar"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold border active:scale-95 transition shrink-0 ${statusBadgeClass}">
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold border active:scale-95 transition shrink-0 ${statusBadgeClass}">
                 <span>${order.status}</span>
                 <i data-lucide="refresh-cw" class="w-3 h-3 opacity-75"></i>
               </button>
@@ -1591,10 +1645,10 @@
 
             <!-- Nama Pembeli & Catatan -->
             <div>
-              <h3 class="font-display font-extrabold text-base text-[#3B231A] leading-snug">${order.customerName}</h3>
+              <h3 class="font-display font-extrabold text-base sm:text-lg text-[#3B231A] leading-snug">${order.customerName}</h3>
               ${order.notes ? `
-                <p class="text-xs text-[#3B231A]/70 mt-1 flex items-start gap-1">
-                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#C85A28] shrink-0 mt-0.5"></i>
+                <p class="text-xs sm:text-sm text-[#3B231A]/75 mt-1 flex items-start gap-1">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-[#C85A28] shrink-0 mt-0.5"></i>
                   <span>${order.notes}</span>
                 </p>
               ` : ''}
@@ -1606,17 +1660,17 @@
             </div>
 
             <!-- Baris Bawah: Total & 3 Tombol Kompak (Struk, Edit, Hapus Inline Confirm) -->
-            <div class="pt-1 border-t border-[#3B231A]/8">
+            <div class="pt-1.5 border-t border-[#3B231A]/8">
               ${isConfirmingDelete ? `
-                <div class="flex items-center justify-between gap-2 bg-rose-50 border border-rose-200 rounded-xl p-2">
+                <div class="flex items-center justify-between gap-2 bg-rose-50 border border-rose-200 rounded-xl p-2.5">
                   <span class="text-xs font-bold text-rose-900 pl-1">Hapus order ini?</span>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex items-center gap-2">
                     <button type="button" onclick="cancelInlineDelete()"
-                      class="px-2.5 py-1.5 rounded-lg bg-white text-[#3B231A] border border-[#3B231A]/15 text-xs font-bold">
+                      class="px-3 py-2 rounded-lg bg-white text-[#3B231A] border border-[#3B231A]/15 text-xs font-bold">
                       Batal
                     </button>
                     <button type="button" onclick="confirmInlineDelete('${order.id}')"
-                      class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold">
+                      class="px-3.5 py-2 rounded-lg bg-rose-600 text-white text-xs font-extrabold">
                       Ya, Hapus
                     </button>
                   </div>
@@ -1624,25 +1678,25 @@
               ` : `
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <span class="text-[10px] font-semibold text-[#3B231A]/50 block">Total (${order.totalQty} item)</span>
-                    <span class="font-display font-extrabold text-base text-[#3B231A]">${formatRupiah(order.totalAmount)}</span>
+                    <span class="text-[11px] font-semibold text-[#3B231A]/55 block">Total (${order.totalQty} item)</span>
+                    <span class="font-display font-extrabold text-base sm:text-lg text-[#3B231A]">${formatRupiah(order.totalAmount)}</span>
                   </div>
 
                   <div class="flex items-center gap-1.5">
                     <button type="button" onclick="triggerCardReceipt('${order.id}')"
-                      class="px-2.5 py-2 rounded-xl bg-[#7D8C69]/15 hover:bg-[#7D8C69]/25 text-[#3B472D] border border-[#7D8C69]/35 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
+                      class="px-3 py-2.5 rounded-xl bg-[#7D8C69]/15 hover:bg-[#7D8C69]/25 text-[#3B472D] border border-[#7D8C69]/35 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
                       <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
                       Struk
                     </button>
 
                     <button type="button" onclick="startEditOrder('${order.id}')"
-                      class="px-2.5 py-2 rounded-xl bg-[#D9A066]/20 hover:bg-[#D9A066]/30 text-[#3B231A] border border-[#D9A066]/50 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
+                      class="px-3 py-2.5 rounded-xl bg-[#D9A066]/20 hover:bg-[#D9A066]/30 text-[#3B231A] border border-[#D9A066]/50 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
                       <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
                       Edit
                     </button>
 
                     <button type="button" onclick="promptInlineDelete('${order.id}')"
-                      class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
+                      class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       Hapus
                     </button>
@@ -1654,7 +1708,7 @@
         `;
       }).join('');
 
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function cycleOrderPaymentStatus(orderId) {
@@ -1783,8 +1837,8 @@
       if (list.length === 0) {
         container.innerHTML = `
           <div class="rounded-2xl bg-[#FAF3E8] border border-[#3B231A]/10 p-6 text-center space-y-1">
-            <p class="font-display font-bold text-xs text-[#3B231A]/70">Belum ada data penjualan produk</p>
-            <p class="text-[11px] text-[#3B231A]/45">Data otomatis muncul setelah ada pesanan pada tanggal terpilih.</p>
+            <p class="font-display font-bold text-sm text-[#3B231A]/75">Belum ada data penjualan produk</p>
+            <p class="text-xs text-[#3B231A]/50">Data otomatis muncul setelah ada pesanan pada tanggal terpilih.</p>
           </div>
         `;
         return;
@@ -1803,25 +1857,25 @@
         else if (rank === 3) rankBadgeClass = 'bg-[#7D8C69] text-white';
 
         return `
-          <div class="rounded-2xl bg-[#FAF3E8] border border-[#3B231A]/10 p-3.5 space-y-2">
+          <div class="rounded-2xl bg-[#FAF3E8] border border-[#3B231A]/10 p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-lg ${rankBadgeClass} font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                <span class="w-7 h-7 rounded-lg ${rankBadgeClass} font-display font-extrabold text-xs flex items-center justify-center shrink-0">
                   #${rank}
                 </span>
-                <h3 class="font-display font-extrabold text-sm text-[#3B231A] truncate">${prod.name}</h3>
+                <h3 class="font-display font-extrabold text-sm sm:text-base text-[#3B231A] truncate">${prod.name}</h3>
               </div>
 
-              <span class="px-2.5 py-1 rounded-xl bg-[#C85A28]/12 text-[#C85A28] font-display font-extrabold text-xs shrink-0">
+              <span class="px-3 py-1 rounded-xl bg-[#C85A28]/12 text-[#C85A28] font-display font-extrabold text-xs sm:text-sm shrink-0">
                 ${prod.totalQty} pcs
               </span>
             </div>
 
-            <div class="w-full h-2 rounded-full bg-[#3B231A]/10 overflow-hidden">
+            <div class="w-full h-2.5 rounded-full bg-[#3B231A]/10 overflow-hidden">
               <div class="h-full rounded-full bg-[#C85A28] transition-all duration-300" style="width: ${barWidthPct}%"></div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2 text-xs">
               <span class="font-extrabold text-[#3B231A]">
                 ${formatRupiah(prod.totalRevenue)} <span class="font-medium text-[#3B231A]/55">(${sharePct}%)</span>
               </span>
@@ -1836,7 +1890,7 @@
         `;
       }).join('');
 
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function copyProductionSummaryWA() {
@@ -1876,7 +1930,7 @@
       const container = document.getElementById('manageMenuItemsContainer');
 
       if (menus.length === 0) {
-        container.innerHTML = `<p class="text-xs text-[#3B231A]/50 text-center py-4">Daftar menu masih kosong.</p>`;
+        container.innerHTML = `<p class="text-sm text-[#3B231A]/50 text-center py-4">Daftar menu masih kosong.</p>`;
         return;
       }
 
@@ -1888,31 +1942,31 @@
             <div class="p-3 rounded-xl bg-[#D9A066]/20 border border-[#D9A066] space-y-2">
               <div class="flex gap-2">
                 <input type="text" id="inlineEditName-${m.id}" value="${m.name.replace(/"/g, '&quot;')}"
-                  class="flex-1 min-w-0 rounded-lg border border-[#D9A066] bg-white px-2.5 py-1.5 text-xs font-bold text-[#3B231A] outline-none" />
+                  class="flex-1 min-w-0 rounded-lg border border-[#D9A066] bg-white px-2.5 py-2 text-sm font-bold text-[#3B231A] outline-none" />
                 <input type="number" id="inlineEditPrice-${m.id}" value="${m.price}"
-                  class="w-24 rounded-lg border border-[#D9A066] bg-white px-2.5 py-1.5 text-xs font-bold text-[#3B231A] outline-none" />
+                  class="w-28 rounded-lg border border-[#D9A066] bg-white px-2.5 py-2 text-sm font-bold text-[#3B231A] outline-none" />
               </div>
-              <div class="flex justify-end gap-1.5">
-                <button type="button" onclick="cancelInlineEditMenu()" class="px-2.5 py-1 rounded-lg bg-white text-[#3B231A] text-xs font-bold border border-[#3B231A]/15">Batal</button>
-                <button type="button" onclick="saveInlineEditMenu('${m.id}')" class="px-3 py-1 rounded-lg bg-[#C85A28] text-white text-xs font-extrabold">Simpan</button>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="cancelInlineEditMenu()" class="px-3 py-1.5 rounded-lg bg-white text-[#3B231A] text-xs font-bold border border-[#3B231A]/15">Batal</button>
+                <button type="button" onclick="saveInlineEditMenu('${m.id}')" class="px-3.5 py-1.5 rounded-lg bg-[#C85A28] text-white text-xs font-extrabold">Simpan</button>
               </div>
             </div>
           `;
         }
 
         return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#FAF3E8] border border-[#3B231A]/10">
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#FAF3E8] border border-[#3B231A]/10">
             <div class="min-w-0 flex-1">
-              <p class="text-xs font-extrabold text-[#3B231A] truncate">${m.name}</p>
+              <p class="text-sm font-extrabold text-[#3B231A] truncate">${m.name}</p>
               <p class="text-xs font-bold text-[#C85A28]">${formatRupiah(m.price)}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="startInlineEditMenu('${m.id}')"
-                class="px-2.5 py-1.5 rounded-lg bg-white border border-[#3B231A]/15 text-[#3B231A] text-xs font-bold hover:bg-[#D9A066]/15 transition">
+                class="px-3 py-2 rounded-lg bg-white border border-[#3B231A]/15 text-[#3B231A] text-xs font-bold hover:bg-[#D9A066]/15 transition">
                 Edit Harga
               </button>
               <button type="button" onclick="deleteMenuById('${m.id}')"
-                class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition" title="Hapus Menu">
+                class="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition" title="Hapus Menu">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
@@ -1948,13 +2002,13 @@
     function startInlineEditMenu(menuId) {
       inlineEditMenuId = menuId;
       renderBackupAndMenuTab();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function cancelInlineEditMenu() {
       inlineEditMenuId = null;
       renderBackupAndMenuTab();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function saveInlineEditMenu(menuId) {
@@ -2123,7 +2177,7 @@
       ['input', 'orders', 'dashboard', 'backup'].forEach(t => {
         document.getElementById(`section-${t}`).classList.add('hidden');
         const btn = document.getElementById(`navTab-${t}`);
-        btn.className = 'nav-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#3B231A]/60 hover:bg-[#FAF3E8] font-semibold transition';
+        btn.className = 'nav-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[#3B231A]/65 hover:bg-[#FAF3E8] font-semibold transition';
       });
 
       document.getElementById(`section-${tabName}`).classList.remove('hidden');
@@ -2132,7 +2186,7 @@
 
       updateStickyCartBar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function closeModal(id) {
